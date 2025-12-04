@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+
 
 class User extends Authenticatable
 {
@@ -18,32 +20,39 @@ class User extends Authenticatable
         'first_name',
         'last_name',
         'username',
-        'document_type_id',
-        'document_number',
-        'area_id',      
-        'profile_id',  
-        'status_id',    
         'email',
         'password',
-        'created_at', 
-        'updated_at',
+        'document_type_id',
+        'document_number',
+        'area_id',
+        'profile_id',
+        'is_active'
     ];
 
     /**
-     * Los atributos que deben ocultarse para la serialización.
+     * Atributos ocultos (no se envían en la API).
      */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Los atributos que deben ser convertidos.
-     */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'password' => 'hashed',
+        'is_active' => 'boolean', // Para que Angular lo reciba como true/false, no 1/0
     ];
-    
-    public $timestamps = true;
+
+    // --- RELACIONES (Esto es lo que soluciona el Error 500) ---
+
+    public function area()
+    {
+        // Asumiendo que tienes un modelo Area y la FK es area_id
+        return $this->belongsTo(Area::class, 'area_id');
+    }
+
+    public function profile()
+    {
+        // Asumiendo que tienes un modelo Profile y la FK es profile_id
+        return $this->belongsTo(Profile::class, 'profile_id');
+    }
 }
