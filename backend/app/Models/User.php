@@ -17,16 +17,19 @@ class User extends Authenticatable
      * Los atributos que se pueden asignar masivamente.
      */
     protected $fillable = [
+        'username',
         'first_name',
         'last_name',
-        'username',
         'email',
         'password',
+        'address',      
+        'phone',    
+        'login_user', 
         'document_type_id',
         'document_number',
         'area_id',
         'profile_id',
-        'is_active'
+        'status_id',
     ];
 
     /**
@@ -42,7 +45,6 @@ class User extends Authenticatable
         'is_active' => 'boolean', // Para que Angular lo reciba como true/false, no 1/0
     ];
 
-    // --- RELACIONES (Esto es lo que soluciona el Error 500) ---
 
     public function area()
     {
