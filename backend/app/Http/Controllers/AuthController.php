@@ -29,11 +29,11 @@ class AuthController extends Controller
         }
 
         // Verificar si está activo (status_id = 1)
-        // CORRECCIÓN: Convertimos a (int) para evitar error de tipos ("1" !== 1)
+        // Convertimos a (int) para evitar error de tipos ("1" !== 1)
         if ((int)$user->status_id !== 1) {
             return response()->json(['message' => 'Usuario inactivo. Contacte al administrador.'], 403);
         }
-
+        $user->tokens()->delete();
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
